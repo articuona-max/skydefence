@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard: Real-Time Phishing & Scam Detection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color:; /* A very light gray background */
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3b82f6;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header / Navbar -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-shield-halved text-2xl text-blue-600"></i>
+                <a href="#" class="text-xl font-bold text-gray-800">PhishGuard</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#analyzer" class="text-gray-600 hover:text-blue-600">Threat Analyzer</a>
+                <a href="#reported-accounts" class="text-gray-600 hover:text-blue-600">Reported Accounts</a>
+                <a href="#guides" class="text-gray-600 hover:text-blue-600">Guides</a>
+            </div>
+            <a href="mailto:report@phishguard.example.com" class="hidden md:block bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700 transition duration-300">
+                Report a Scam
+            </a>
+            <div class="md:hidden">
+                 <button id="menu-btn" class="text-gray-700 focus:outline-none">
+                     <i class="fas fa-bars text-2xl"></i>
+                 </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4">
+            <a href="#analyzer" class="block py-2 text-gray-600 hover:text-blue-600">Threat Analyzer</a>
+            <a href="#reported-accounts" class="block py-2 text-gray-600 hover:text-blue-600">Reported Accounts</a>
+            <a href="#guides" class="block py-2 text-gray-600 hover:text-blue-600">Guides</a>
+            <a href="mailto:report@phishguard.example.com" class="block mt-2 bg-blue-600 text-white text-center px-4 py-2 rounded-lg font-semibold hover:bg-blue-700 transition duration-300">
+                Report a Scam
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="container mx-auto px-6 py-20 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">ML-Powered Scam Detection.</h1>
+            <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-10">Your real-time defense against phishing links and fraudulent accounts, now powered by machine learning.</p>
+            <a href="#analyzer" class="bg-blue-600 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-700 transition duration-300">
+                Analyze a Threat Now
+            </a>
+        </section>
+
+        <!-- Threat Analyzer Section -->
+        <section id="analyzer" class="bg-gray-100 py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">Threat Analyzer</h2>
+                    <p class="text-gray-600 mt-2">Our AI will analyze suspicious links, messages, and accounts.</p>
+                </div>
+
+                <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg p-8">
+                     <h3 class="text-2xl font-bold mb-4">Analyze a Social Media Account or URL</h3>
+                     <p class="text-gray-600 mb-4">Enter the full URL of a social media profile or a link they posted. Our ML model will do the rest.</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <div class="relative flex-grow">
+                             <i class="fas fa-link absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                             <input type="text" id="url-input" placeholder="Enter a full URL..." class="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition">
+                        </div>
+                        <button id="check-url-btn" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300 shrink-0">
+                            Analyze with AI
+                        </button>
+                    </div>
+                    <div id="result-container" class="mt-6 text-left p-6 rounded-lg hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latest Reported Accounts Section -->
+        <section id="reported-accounts" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">Latest Reported Accounts</h2>
+                    <p class="text-gray-600 mt-2">Recently identified accounts spreading phishing and fake links.</p>
+                </div>
+                <div id="accounts-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Accounts will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Guides Section -->
+        <section id="guides" class="bg-gray-100 py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">Protect Yourself: Guides & Tips</h2>
+                    <p class="text-gray-600 mt-2">Learn how to spot scams before you click.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 p-8">
+                        <div class="text-3xl text-red-500 mb-4"><i class="fab fa-instagram"></i></div>
+                        <h3 class="font-bold text-xl mb-2">How to Spot a Fake Instagram Account</h3>
+                        <p class="text-gray-600">Look for tell-tale signs like generic comments, low follower-to-following ratio, and urgent giveaway offers.</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 p-8">
+                        <div class="text-3xl text-green-500 mb-4"><i class="fab fa-whatsapp"></i></div>
+                        <h3 class="font-bold text-xl mb-2">Common WhatsApp Scams</h3>
+                        <p class="text-gray-600">From fake job offers to lottery scams, learn to identify and ignore malicious messages from unknown numbers.</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 p-8">
+                        <div class="text-3xl text-yellow-500 mb-4"><i class="fas fa-exclamation-triangle"></i></div>
+                        <h3 class="font-bold text-xl mb-2">Clicked a Bad Link? Here's What to Do</h3>
+                        <p class="text-gray-600">Don't panic. Immediately disconnect from the internet, change passwords, and run a security scan on your device.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-10">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center items-center space-x-2">
+                 <i class="fas fa-shield-halved text-2xl text-blue-400"></i>
+                 <p class="text-xl font-bold">PhishGuard</p>
+            </div>
+            <p class="mt-4 text-gray-400">Empowering users to navigate the web safely.</p>
+            <p class="mt-2 text-sm text-gray-500">Disclaimer: PhishGuard is an informational tool. Always exercise caution online.</p>
+            <p class="mt-4 text-sm text-gray-400">&copy; 2025 PhishGuard. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Mobile Menu Toggle ---
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // --- Mock Data for Reported Accounts ---
+        const reportedAccounts = [
+             { platform: 'instagram', username: '@amaz0n_bigbillion_sale', reason: 'Phishing for login credentials.', date: '30 Aug 2025', icon: 'fab fa-instagram', color: 'text-red-500' },
+            { platform: 'whatsapp', username: '+91 88****1234', reason: 'Spreading fake job offer links.', date: '29 Aug 2025', icon: 'fab fa-whatsapp', color: 'text-green-500' },
+            { platform: 'instagram', username: '@Flipkart_Gifts_Official', reason: 'Fake lottery/giveaway scam.', date: '29 Aug 2025', icon: 'fab fa-instagram', color: 'text-red-500' }
+        ];
+
+        // --- Function to Display Reported Accounts ---
+        function displayAccounts() {
+            const listContainer = document.getElementById('accounts-list');
+            listContainer.innerHTML = reportedAccounts.map(account => `
+                <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-gray-200 hover:border-blue-500 transition-all duration-300">
+                    <div class="flex items-center mb-3">
+                        <i class="${account.icon} ${account.color} text-2xl mr-4"></i>
+                        <h3 class="font-bold text-lg truncate">${account.username}</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">${account.reason}</p>
+                    <div class="text-sm text-gray-400">Reported on: ${account.date}</div>
+                </div>
+            `).join('');
+        }
+        
+        // --- URL & ACCOUNT ANALYZER (BACKEND-DRIVEN) ---
+        const urlInput = document.getElementById('url-input');
+        const checkUrlBtn = document.getElementById('check-url-btn');
+        const resultContainer = document.getElementById('result-container');
+
+        checkUrlBtn.addEventListener('click', () => {
+            const url = urlInput.value.trim();
+            if (!url) {
+                displayResult('warning', 'Please enter a URL to analyze.');
+                return;
+            }
+            analyzeUrlWithBackend(url);
+        });
+
+        async function analyzeUrlWithBackend(url) {
+            displayResult('loading');
+            try {
+                const response = await fetch('/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: url }),
+                });
+
+                if (!response.ok) throw new Error(`Server error: ${response.statusText}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    let status, message;
+                    if (data.status === 'Authentic') {
+                        status = 'safe';
+                        message = `The model predicts this account is authentic. Score: <strong>${data.authenticity_score}/100</strong>.`;
+                    } else if (data.status === 'Suspicious') {
+                        status = 'warning';
+                        message = `The model predicts this account is suspicious. Score: <strong>${data.authenticity_score}/100</strong>.`;
+                    } else { // High Risk
+                        status = 'danger';
+                        message = `The model predicts this account is <strong>HIGH RISK</strong>. Score: <strong>${data.authenticity_score}/100</strong>.`;
+                    }
+                    displayResult(status, message, data.analysis);
+                } else {
+                    displayResult('danger', data.error || 'An unknown error occurred.');
+                }
+            } catch (error) {
+                console.error('Fetch Error:', error);
+                displayResult('danger', 'Could not connect to the analysis server. Please try again later.');
+            }
+        }
+
+        function displayResult(status, message = '', analysis_data = null) {
+            resultContainer.className = 'mt-6 text-left p-6 rounded-lg'; // Reset classes
+            resultContainer.innerHTML = '';
+
+            if (status === 'loading') {
+                resultContainer.innerHTML = `<div class="flex items-center justify-center"><div class="loader"></div><p class="ml-4 text-gray-600">Analyzing with ML model...</p></div>`;
+            } else {
+                let iconHtml, title, bgColor, borderColor;
+                switch (status) {
+                    case 'safe':
+                        bgColor = 'bg-green-100'; borderColor = 'border-green-500';
+                        iconHtml = '<i class="fas fa-check-circle text-green-500 text-3xl"></i>'; title = 'Prediction: Authentic';
+                        break;
+                    case 'warning':
+                        bgColor = 'bg-yellow-100'; borderColor = 'border-yellow-500';
+                        iconHtml = '<i class="fas fa-exclamation-triangle text-yellow-500 text-3xl"></i>'; title = 'Prediction: Suspicious';
+                        break;
+                    case 'danger':
+                        bgColor = 'bg-red-100'; borderColor = 'border-red-500';
+                        iconHtml = '<i class="fas fa-times-circle text-red-500 text-3xl"></i>'; title = 'Prediction: High Risk';
+                        break;
+                }
+                
+                let analysisHtml = '';
+                if (analysis_data) {
+                    analysisHtml = '<div class="mt-4 pt-4 border-t border-gray-300"><h5 class="font-bold text-gray-800 mb-2">Model Insights:</h5><ul class="list-disc list-inside text-sm space-y-1">';
+                    for (const [key, value] of Object.entries(analysis_data)) {
+                        analysisHtml += `<li><span class="font-semibold">${key}:</span> <span class="text-gray-700">${value}</span></li>`;
+                    }
+                    analysisHtml += '</ul></div>';
+                }
+
+                resultContainer.innerHTML = `
+                    <div class="flex items-start space-x-4">
+                        <div>${iconHtml}</div>
+                        <div><h4 class="font-bold text-lg">${title}</h4><p class="text-gray-700">${message}</p>${analysisHtml}</div>
+                    </div>`;
+                resultContainer.classList.add(bgColor, 'border-l-4', borderColor);
+            }
+        }
+
+        // --- Initial Load ---
+        document.addEventListener('DOMContentLoaded', () => {
+            displayAccounts();
+        });
+    </script>
+</body>
+</html>
+
